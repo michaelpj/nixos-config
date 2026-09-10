@@ -2,17 +2,9 @@
 {
   services.desktopManager.plasma6.enable = true;
 
-  services = {
-    displayManager.sddm = {
-      enable = true;
-      enableHidpi = true;
-      wayland.enable = true;
-    };
-  };
+  # Plasma Login Manager (SDDM fork, Plasma 6.6+). Always kwin/Wayland, fixed
+  # Breeze theme, configured via the "Login Screen" KCM it ships.
+  services.displayManager.plasma-login-manager.enable = true;
 
   programs.kdeconnect.enable = true;
-  environment.systemPackages = [
-    # this doesn't do much, but makes it easier to see the settings
-    pkgs.kdePackages.sddm-kcm
-  ];
 }
