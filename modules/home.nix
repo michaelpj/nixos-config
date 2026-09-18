@@ -164,6 +164,17 @@
   };
 
   services = {
+    # Persistent Emacs daemon. Tied to the graphical session so that it starts
+    # once Plasma has imported DISPLAY/WAYLAND_DISPLAY into the systemd user
+    # environment, otherwise 'emacsclient -c' can't open GUI frames.
+    # Socket activation as well, so that if the daemon exits cleanly
+    # (e.g. kill-emacs) the next emacsclient call restarts the managed service
+    # rather than the shell aliases' alternate-editor spawning an unmanaged one.
+    emacs = {
+      enable = true;
+      startWithUserSession = "graphical";
+      socketActivation.enable = true;
+    };
     gpg-agent = {
       enable = true;
       # one day
