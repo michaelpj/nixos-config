@@ -198,16 +198,20 @@
       --file kded6rc --group Module-geotimezoned --key autoload true
   '';
 
-  xdg.configFile."direnv/lib/oprc.sh" =
-    let
-      direnv-op = pkgs.fetchFromGitHub {
-        owner = "venkytv";
-        repo = "direnv-op";
-        rev = "db976ce107a2f58fb7465a7d2f0858a37b32e1f1";
-        sha256 = "sha256-2lejN0oDbssTO1Cz6zneiYIA9Gbj4r2KE1bfmzfF3F4=";
-      };
-    in
-    {
-      source = "${direnv-op}/oprc.sh";
-    };
+  # direnv helper: `use op` in an .envrc loads 1Password secrets from an
+  # .envrc.op file of `KEY=op://...` lines (the `op run --env-file` format).
+  # All secrets are fetched with a single `op run`, serialised across shells
+  # with a lock, because `op` relays every request through one daemon at
+  # ~1 request/s and each client gives up after ~5s: many shells each doing
+  # several `op read`s at once (e.g. tmuxinator startup) mostly time out.
+  xdg.configFile."direnv/lib/op.sh".text = ''
+    use_op() {
+      watch_file .envrc.op
+      [[ -f .envrc.op ]] || return 0
+      direnv_load flock "$XDG_RUNTIME_DIR/op-direnv.lock" \
+        op run --env-file .envrc.op --no-masking -- direnv dump
+      # op sets this for its child; don't export it
+      unset GOTRACEBACK
+    }
+  '';
 }
