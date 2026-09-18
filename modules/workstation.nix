@@ -22,6 +22,10 @@
     '';
   };
 
+  
+  # helps with printing stuff in e.g. okular
+  environment.systemPackages = [ pkgs.ghostscript ];
+
   programs = {
     # want to remember keys on here
     ssh.startAgent = true;
