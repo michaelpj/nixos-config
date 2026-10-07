@@ -204,11 +204,15 @@
   # with a lock, because `op` relays every request through one daemon at
   # ~1 request/s and each client gives up after ~5s: many shells each doing
   # several `op read`s at once (e.g. tmuxinator startup) mostly time out.
+  #
+  # `flock --close` matters: `op` spawns a long-lived `op daemon` if one isn't
+  # running, which would otherwise inherit the lock fd and hold the lock
+  # forever, hanging every later `use op`.
   xdg.configFile."direnv/lib/op.sh".text = ''
     use_op() {
       watch_file .envrc.op
       [[ -f .envrc.op ]] || return 0
-      direnv_load flock "$XDG_RUNTIME_DIR/op-direnv.lock" \
+      direnv_load flock --close "$XDG_RUNTIME_DIR/op-direnv.lock" \
         op run --env-file .envrc.op --no-masking -- direnv dump
       # op sets this for its child; don't export it
       unset GOTRACEBACK
