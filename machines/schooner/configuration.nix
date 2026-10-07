@@ -82,6 +82,19 @@
 
   virtualisation.docker.enable = true;
 
+  # Kill the biggest process before the machine thrashes itself into a
+  # lockup. earlyoom only acts when BOTH the memory and swap thresholds are
+  # crossed, and this machine has 68G of swap against 60G of RAM, so with
+  # the default 10% swap threshold it wouldn't fire until ~61G had been
+  # swapped out -- long after the desktop has become unusable. Treat any
+  # significant swap use as the signal instead.
+  services.earlyoom = {
+    enable = true;
+    freeMemThreshold = 10;
+    freeSwapThreshold = 90;
+    enableNotifications = true;
+  };
+
   networking = {
     hostName = "schooner";
     hostId = "0aaddb32";
