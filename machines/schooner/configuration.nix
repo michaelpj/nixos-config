@@ -1,9 +1,10 @@
-{ config, pkgs, nixos-hardware, lib, ... }:
+{ config, pkgs, nixos-hardware, disko, lib, ... }:
 
 {
   imports =
     [
-      ./filesystems.nix
+      disko.nixosModules.disko
+      ./disko.nix
       nixos-hardware.nixosModules.framework-13-7040-amd
     ];
 

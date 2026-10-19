@@ -18,9 +18,13 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixos-hardware, home-manager, nixinate, llm-agents-nix }: {
+  outputs = { self, nixpkgs, nixos-hardware, home-manager, nixinate, llm-agents-nix, disko }: {
 
 
     packages."x86_64-linux" =
@@ -74,7 +78,7 @@
             revModule
             localNixpkgsModule
           ];
-          specialArgs = { inherit nixos-hardware home-manager llm-agents-nix; };
+          specialArgs = { inherit nixos-hardware home-manager llm-agents-nix disko; };
         };
         vps = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
