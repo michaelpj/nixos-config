@@ -3,11 +3,19 @@
 {
   imports =
     [
-      ./hardware-configuration.nix
+      ./filesystems.nix
       nixos-hardware.nixosModules.framework-13-7040-amd
     ];
 
   hardware = {
+    # Hardware detection from a nixos-facter report (replaces the
+    # nixos-generate-config bits of hardware-configuration.nix). Regenerate with:
+    #   sudo nixos-facter -o machines/schooner/facter.json
+    facter.reportPath = ./facter.json;
+    # NetworkManager manages all interfaces; the facter DHCP module would
+    # otherwise add per-interface useDHCP entries that start dhcpcd alongside it.
+    facter.detected.dhcp.enable = false;
+
     trackpoint.emulateWheel = true;
     # Stabilise HFP (hands-free) profile — the MediaTek MT7921 adapter
     # drops the HFP transport every few minutes under default settings.
