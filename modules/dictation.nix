@@ -11,5 +11,7 @@
 {
   programs.ydotool.enable = true;
 
-  home-manager.users.michael.home.packages = [ pkgs.vocalinux ];
+  home-manager.users.michael.home.packages = [ 
+    #pkgs.vocalinux 
+  ];
 }

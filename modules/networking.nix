@@ -12,8 +12,10 @@
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    publish.enable = true;
-    ipv6 = true;
+    settings = {
+      server.use-ipv6 = true;
+      publish."disable-publishing" = false;
+    };
     # mDNS needs UDP 5353 through the firewall.
     openFirewall = true;
   };

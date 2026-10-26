@@ -87,7 +87,7 @@ in
     gimp
     vault
     llmAgents.claude-code
-    llmAgents.codex
+    #llmAgents.codex
     llmAgents.coderabbit-cli
     llmAgents.hunk
     remmina

@@ -57,7 +57,6 @@
     # Quiet boot for a clean Plymouth splash. Hit Esc during boot to drop
     # the splash and see console output if something hangs.
     consoleLogLevel = 0;
-    initrd.verbose = false;
 
     # Load the GPU driver in the initrd so KMS sets the display mode once,
     # early, and never switches — this is what makes the splash flicker-free
