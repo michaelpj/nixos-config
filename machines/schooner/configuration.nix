@@ -52,6 +52,10 @@
       # Plymouth splash. See consoleLogLevel/initrd.verbose below.
       "quiet"
       "udev.log_level=3"
+      # Cap the ZFS ARC at 8 GiB. By default it may grow to most of RAM, and
+      # it is slow to give memory back under pressure, so it competes with
+      # applications and pushes the machine into swap.
+      "zfs.zfs_arc_max=${toString (8 * 1024 * 1024 * 1024)}"
     ];
 
     # Quiet boot for a clean Plymouth splash. Hit Esc during boot to drop
