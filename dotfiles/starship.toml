@@ -18,27 +18,6 @@ add_newline = false
 # jj before git, so colocated repos show jj info rather than git
 [vcs]
 order = ["jj", "git", "hg", "pijul", "fossil"]
-jj_modules = "$jj_change$jj_status"
-
-[jj_change]
-format = "$change"
-change_hash_length = 4
-prefix_style = "bold purple"
-suffix_style = "bright-black"
-
-# Only flag problems with the change itself, not working-copy file changes
-[jj_status]
-format = "$all "
-style = ""
-conflicted = "[~](red)"
-hidden = "[∅](bright-black)"
-description_empty = ""
-immutable = ""
-added = ""
-copied = ""
-deleted = ""
-modified = ""
-renamed = ""
 
 [status]
 disabled = false
