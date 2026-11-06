@@ -94,6 +94,39 @@
 
   virtualisation.docker.enable = true;
 
+  # Local build cache shared by Bazel and Buck2, over the gRPC remote cache API.
+  systemd.services.bazel-remote = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+    serviceConfig = {
+      ExecStart = ''
+        ${lib.getExe pkgs.bazel-remote} \
+          --dir /var/cache/bazel-remote \
+          --max_size 50 \
+          --http_address localhost:9091 \
+          --grpc_address localhost:9092
+      '';
+      DynamicUser = true;
+      CacheDirectory = "bazel-remote";
+      Restart = "on-failure";
+    };
+  };
+
+  home-manager.users.michael = {
+    home.file.".bazelrc".text = ''
+      build --remote_cache=grpc://localhost:9092
+    '';
+    # Buck2 ignores symlinks inside ~/.buckconfig.d, so link the whole
+    # directory rather than the file.
+    home.file.".buckconfig.d".source = pkgs.writeTextDir "bazel-remote" ''
+      [buck2_re_client]
+      engine_address = grpc://localhost:9092
+      action_cache_address = grpc://localhost:9092
+      cas_address = grpc://localhost:9092
+      tls = false
+    '';
+  };
+
   # Kill the biggest process before the machine thrashes itself into a
   # lockup. earlyoom only acts when BOTH the memory and swap thresholds are
   # crossed, and this machine has 68G of swap against 60G of RAM, so with
