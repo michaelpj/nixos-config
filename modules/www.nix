@@ -32,6 +32,7 @@ in
       default = true;
       inherit enableACME forceSSL;
 
+      locations."= /blog".return = "301 /blog/";
       locations."/blog/".alias = (pkgs.callPackage ../blog/default.nix { }).blog + "/";
       locations."/".root = ../landing;
     };
