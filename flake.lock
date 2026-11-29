@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "blog": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795987133,
+        "narHash": "sha256-O9RtSdLuWAgp4UXPL5jvieCeLPYfvVlj1heOWcNVHvs=",
+        "owner": "michaelpj",
+        "repo": "termsandtruthconditions",
+        "rev": "2a0617ac031af848391c8ce7fa01f7371a12dc39",
+        "type": "github"
+      },
+      "original": {
+        "owner": "michaelpj",
+        "repo": "termsandtruthconditions",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -31,6 +51,26 @@
         "owner": "Mic92",
         "ref": "llm-agents",
         "repo": "bun2nix",
+        "type": "github"
+      }
+    },
+    "cv": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795987133,
+        "narHash": "sha256-/SbnBJrP69wxj5zOLEzwSgm2WvhTJRFGDe+4ZDnxt6Y=",
+        "owner": "michaelpj",
+        "repo": "cv",
+        "rev": "36357b6543c0bdec28f023834582416256673603",
+        "type": "github"
+      },
+      "original": {
+        "owner": "michaelpj",
+        "repo": "cv",
         "type": "github"
       }
     },
@@ -199,6 +239,8 @@
     },
     "root": {
       "inputs": {
+        "blog": "blog",
+        "cv": "cv",
         "disko": "disko",
         "home-manager": "home-manager",
         "llm-agents-nix": "llm-agents-nix",

@@ -1,5 +1,5 @@
 { domain, enableSsl, ... }:
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, blog, ... }:
 let
   www = "www.${domain}";
   enableACME = enableSsl;
@@ -36,7 +36,7 @@ in
       inherit enableACME forceSSL extraConfig;
 
       locations."= /blog".return = "301 /blog/";
-      locations."/blog/".alias = (pkgs.callPackage ../blog/default.nix { }).blog + "/";
+      locations."/blog/".alias = blog + "/";
       locations."/".root = ../landing;
     };
 

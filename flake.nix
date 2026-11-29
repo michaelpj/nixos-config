@@ -1,6 +1,5 @@
 {
   inputs = {
-    self.submodules = true;
     nixpkgs = {
       url = "github:NixOS/nixpkgs/nixos-unstable";
       #url = "github:NixOS/nixpkgs?rev=0ce9de036c913724992384bdc4f3509f9409d959";
@@ -23,20 +22,23 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    blog = {
+      url = "github:michaelpj/termsandtruthconditions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    cv = {
+      url = "github:michaelpj/cv";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixos-hardware, home-manager, nixinate, llm-agents-nix, disko }: {
+  outputs = { self, nixpkgs, nixos-hardware, home-manager, nixinate, llm-agents-nix, disko, blog, cv }: {
 
 
-    packages."x86_64-linux" =
-      let
-        pkgs = import nixpkgs { system = "x86_64-linux"; };
-        blogStuff = pkgs.callPackage ./blog { };
-      in
-      {
-        blog = blogStuff.blog;
-        cv = pkgs.callPackage ./cv { };
-      };
+    packages."x86_64-linux" = {
+      blog = blog.packages.x86_64-linux.default;
+      cv = cv.packages.x86_64-linux.default;
+    };
 
     apps = nixinate.nixinate.x86_64-linux self;
     formatter."x86_64-linux" =
@@ -93,6 +95,10 @@
               };
             }
           ];
+          specialArgs = {
+            blog = blog.packages.x86_64-linux.default;
+            cv = cv.packages.x86_64-linux.default;
+          };
         };
       };
   };
