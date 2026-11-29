@@ -1,5 +1,6 @@
 {
   inputs = {
+    self.submodules = true;
     nixpkgs = {
       url = "github:NixOS/nixpkgs/nixos-unstable";
       #url = "github:NixOS/nixpkgs?rev=0ce9de036c913724992384bdc4f3509f9409d959";
